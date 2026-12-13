@@ -421,6 +421,13 @@ private:
             _this->selectDevice(config.conf["device"]);
         }
 
+        SmGui::LeftLabel("Wire Format");
+        SmGui::FillWidth();
+        if (SmGui::Combo(CONCAT("##_wire_fmt_", _this->name), &_this->wireFmtId, "16-bit (CS16)\0008-bit Tezuka (CS8)\000")) {
+            setenv("TEZUKA_FORMAT", _this->wireFmtId == 1 ? "CS8" : "CS16", 1);
+            _this->selectDevice(_this->devList[_this->devId]["label"]);
+        }
+
         if (_this->running) { SmGui::EndDisabled(); }
 
         if (_this->antennaList.size() > 1) {
@@ -523,6 +530,7 @@ private:
     std::string txtSrList;
     std::thread workerThread;
     int devId = -1;
+    int wireFmtId = 0;
     double freq;
     double sampleRate;
     bool running = false;
